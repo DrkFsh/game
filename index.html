@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <link rel="icon" href="data:," />
+    <title>Void Raider</title>
+    <link rel="stylesheet" href="styles.css?v=7" />
+  </head>
+  <body>
+    <canvas id="game" aria-label="Void Raider game"></canvas>
+
+    <header class="hud">
+      <div class="brand">
+        <span class="brand-mark">V</span>
+        <div class="brand-copy">
+          <strong>VOID RAIDER</strong>
+          <span>FRONTIER DEFENSE</span>
+        </div>
+      </div>
+      <div class="hud-center">
+        <span class="stat-label">SECTOR</span>
+        <strong id="level">01</strong>
+        <span class="hud-divider"></span>
+        <span id="waveLabel">HOSTILES INBOUND</span>
+      </div>
+      <div class="stats">
+        <div class="stat wide">
+          <div class="hull-heading"><span class="stat-label">HULL INTEGRITY</span><strong id="healthValue">100%</strong></div>
+          <div class="health-track"><div id="health" class="health-fill"></div></div>
+        </div>
+      </div>
+    </header>
+
+    <div id="bossBar" class="boss-bar hidden">
+      <div class="boss-heading"><span>SECTOR GUARDIAN</span><strong>OVERLORD</strong></div>
+      <div class="boss-track"><div id="bossHealth" class="boss-fill"></div></div>
+    </div>
+
+    <div id="centerPrompt" class="center-prompt">
+      <div class="menu-shell">
+        <div class="menu-copy">
+          <p id="promptEyebrow" class="eyebrow"><span class="signal-dot"></span> DEEP SPACE // SECTOR 01</p>
+          <h1 id="promptTitle"><span>VOID</span><br />RAIDER<span class="title-period">.</span></h1>
+          <p id="promptText" class="menu-description">The frontier went quiet. You didn't.</p>
+          <button id="startButton"><span>LAUNCH MISSION</span><span class="button-arrow">↗</span></button>
+          <button id="settingsButton" class="settings-button" type="button"><span>⚙</span><span>SETTINGS</span></button>
+          <div class="menu-proof">
+            <span><strong>ROGUE</strong> SPACE COMBAT</span>
+            <i></i>
+            <span>NO RUNS ARE THE SAME</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div>
+          <div class="orbit orbit-two"></div>
+          <div class="hero-planet"><span></span></div>
+          <div class="hero-ship">
+            <svg viewBox="0 0 160 190" role="presentation">
+              <defs>
+                <linearGradient id="shipMetal" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0" stop-color="#f0fcff" />
+                  <stop offset=".48" stop-color="#8ab6c9" />
+                  <stop offset="1" stop-color="#34576e" />
+                </linearGradient>
+              </defs>
+              <path d="M80 10 101 89 148 132 107 128 80 165 53 128 12 132 59 89Z" fill="url(#shipMetal)" stroke="#d7f5ff" stroke-width="2" />
+              <path d="m80 48 15 53H65Z" fill="#183044" stroke="#7eeaff" stroke-width="2" />
+              <path d="m67 137 13 40 13-40-13 9Z" fill="#5edcf5" opacity=".8" />
+              <path d="m34 128 31-23-6 28-33 10Zm92 0-31-23 6 28 33 10Z" fill="#456d83" />
+              <circle cx="80" cy="106" r="5" fill="#b9faff" />
+            </svg>
+          </div>
+          <div class="art-caption"><span>VESSEL 01</span><span>THE WAYFARER</span></div>
+          <div class="art-coordinate">39° 18' N<br />UNKNOWN SYSTEM</div>
+        </div>
+        <div class="control-strip">
+          <div class="control-intro"><span class="control-label">FLIGHT MANUAL</span><span>Learn as you go.</span></div>
+          <div class="control-item"><span class="key-cluster"><kbd>W</kbd><span><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span></span><span>MOVE</span></div>
+          <div class="control-item"><span class="mouse-icon"><i></i></span><span>AIM &amp; FIRE</span></div>
+          <div class="control-item mobile-tip"><span class="touch-icon">◎</span><span>D-PAD MOVE • FIRE</span></div>
+          <div class="manual-note">SURVIVE THE WAVE.<br /><strong>TAKE WHAT YOU NEED.</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="settingsPanel" class="settings-panel hidden">
+      <div class="settings-dialog">
+        <div class="settings-head">
+          <div>
+            <p>PILOT CONFIGURATION</p>
+            <h2>SETTINGS</h2>
+          </div>
+          <button id="closeSettings" class="close-settings" type="button" aria-label="Close settings">×</button>
+        </div>
+        <div class="setting-row difficulty-row">
+          <div><span class="setting-label">DIFFICULTY</span><small id="difficultyDescription">Balanced threat and damage.</small></div>
+          <div id="difficultyOptions" class="segmented" role="radiogroup" aria-label="Difficulty">
+            <button type="button" data-difficulty="cadet">CADET</button>
+            <button type="button" data-difficulty="veteran" class="active">VETERAN</button>
+            <button type="button" data-difficulty="nightmare">NIGHTMARE</button>
+          </div>
+        </div>
+        <label class="setting-row toggle-row">
+          <div><span class="setting-label">SCREEN SHAKE</span><small>Impact feedback during combat.</small></div>
+          <input id="shakeToggle" type="checkbox" checked />
+          <span class="toggle"></span>
+        </label>
+        <label class="setting-row toggle-row">
+          <div><span class="setting-label">PARTICLE FX</span><small>Explosions and projectile trails.</small></div>
+          <input id="particlesToggle" type="checkbox" checked />
+          <span class="toggle"></span>
+        </label>
+        <label class="setting-row toggle-row">
+          <div><span class="setting-label">AUTO-AIM ASSIST</span><small>Helps target enemies on touch screens.</small></div>
+          <input id="aimToggle" type="checkbox" checked />
+          <span class="toggle"></span>
+        </label>
+        <div class="setting-row volume-row">
+          <div><span class="setting-label">MASTER VOLUME</span><small>Game effects volume.</small></div>
+          <input id="volumeSlider" type="range" min="0" max="100" value="70" />
+          <strong id="volumeValue">70%</strong>
+        </div>
+        <button id="resetSettings" class="reset-settings" type="button">RESET DEFAULTS</button>
+      </div>
+    </div>
+
+    <div id="upgradePanel" class="upgrade-panel hidden">
+      <p class="panel-eyebrow">SECTOR CLEAR</p>
+      <h2>CHOOSE YOUR UPGRADE</h2>
+      <p class="upgrade-footer">Higher rarity means a stronger effect. Choose one to continue.</p>
+      <div id="upgradeChoices" class="upgrade-choices"></div>
+    </div>
+
+    <div id="mobileControls" class="mobile-controls">
+      <div class="direction-pad" aria-label="Movement controls">
+        <button class="direction-key" data-x="0" data-y="-1" aria-label="Move up">▲</button>
+        <button class="direction-key" data-x="-1" data-y="0" aria-label="Move left">◀</button>
+        <button class="direction-key" data-x="0" data-y="1" aria-label="Move down">▼</button>
+        <button class="direction-key" data-x="1" data-y="0" aria-label="Move right">▶</button>
+      </div>
+      <button id="fireButton" class="fire-button" type="button" aria-label="Fire weapon"><span class="fire-glyph">✦</span><span>FIRE</span></button>
+    </div>
+
+    <script src="game.js?v=10"></script>
+  </body>
+</html>
